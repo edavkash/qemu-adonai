@@ -1,13 +1,13 @@
 #!/bin/bash
 
-fmt_file="gentoo.qcow2"
+qcowfile="gentoo.qcow2"
 
-if [ -f "$fmt_file" ];then
-    echo "[+] file exist"
-    echo "[+] skipping generating disk file"
+if [ -f "$qcowfile" ];then
+    printf "%s\n" "[+] file exist"
+    printf "%s\n" "[+] skipping generating disk file"
 else
-    echo "[-] file not found"
-    echo "generating file"
+    printf "%s\n" "[-] file not found"
+    printf "%s\n" "generating file"
     qemu-img create -f qcow2 gentoo.qcow2 20G
 fi
 
